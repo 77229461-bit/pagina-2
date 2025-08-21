@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mejores Prácticas en Diseño y Desarrollo de Software</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --info-color: #1abc9c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+            color: var(--dark-color);
+        }
+        
+        .intro {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-body ul {
+            list-style-type: none;
+        }
+        
+        .card-body li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-body li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .principle {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .principle h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .color-coded {
+            padding-left: 15px;
+            border-left: 4px solid transparent;
+        }
+        
+        .management { border-color: var(--info-color); }
+        .coding { border-color: var(--success-color); }
+        .testing { border-color: var(--warning-color); }
+        .devops { border-color: var(--secondary-color); }
+        .ux { border-color: var(--accent-color); }
+        
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            color: white;
+        }
+        
+        .tag-management { background-color: var(--info-color); }
+        .tag-coding { background-color: var(--success-color); }
+        .tag-testing { background-color: var(--warning-color); }
+        .tag-devops { background-color: var(--secondary-color); }
+        .tag-ux { background-color: var(--accent-color); }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mejores Prácticas en Diseño y Desarrollo de Software</h1>
+            <p class="intro">Resumen visual de las técnicas y principios fundamentales para crear software de calidad, basado en las mejores prácticas de la industria.</p>
+        </header>
+        
+        <section>
+            <h2>Arquitectura de Software</h2>
+            <div class="principle">
+                <p>La arquitectura de software actúa como el esqueleto sobre el que se construye y organiza el sistema. Define cómo se organizan los componentes, cómo se comunican y cómo interactúan con usuarios y otros sistemas.</p>
+            </div>
+        </section>
+        
+        <h2>Mejores Prácticas por Área</h2>
+        
+        <div class="grid">
+            <!-- Gestión -->
+            <div class="card">
+                <div class="card-header" style="background-color: var(--info-color);">
+                    <span class="tag tag-management">Gestión</span> Prácticas Generales y de Gestión
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Planificación y ejecución cuidadosa</li>
+                        <li>Inversión continua en capacitación y herramientas</li>
+                        <li>Elección de metodología apropiada (Waterfall, Agile, Scrum, etc.)</li>
+                        <li>Enfoque adaptativo y centrado en el cliente</li>
+                        <li>Comunicación y colaboración efectivas</li>
+                        <li>Liderazgo eficiente</li>
+                        <li>Documentación clara y comprensible</li>
+                        <li>Revisión y evolución constante</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Codificación -->
+            <div class="card">
+                <div class="card-header" style="background-color: var(--success-color);">
+                    <span class="tag tag-coding">Codificación</span> Prácticas de Codificación y Calidad
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Legibilidad del código y código limpio</li>
+                        <li>Refactorización frecuente</li>
+                        <li>Reducción de la deuda técnica</li>
+                        <li>Aplicación de principios:
+                            <ul>
+                                <li>KISS (Keep It Simple, Stupid)</li>
+                                <li>YAGNI (You Aren't Gonna Need It)</li>
+                                <li>DRY (Don't Repeat Yourself)</li>
+                                <li>Principios SOLID</li>
+                            </ul>
+                        </li>
+                        <li>Eficiencia en el código</li>
+                        <li>Estándares de programación</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Pruebas -->
+            <div class="card">
+                <div class="card-header" style="background-color: var(--warning-color);">
+                    <span class="tag tag-testing">Pruebas</span> Prácticas de Pruebas
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Pruebas periódicas y garantía de calidad</li>
+                        <li>Pruebas unitarias (idealmente automatizadas)</li>
+                        <li>Desarrollo impulsado por el comportamiento (BDD)</li>
+                        <li>Pruebas de aceptación automatizadas</li>
+                        <li>Pruebas de rendimiento</li>
+                        <li>Desarrollo basado en pruebas (TDD)</li>
+                        <li>Verificación y validación</li>
+                        <li>Inspecciones de código</li>
+                        <li>Uso de herramientas como Selenium, TestComplete, etc.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- DevOps -->
+            <div class="card">
+                <div class="card-header" style="background-color: var(--secondary-color);">
+                    <span class="tag tag-devops">DevOps</span> Prácticas de Arquitectura y Operaciones
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Arquitectura de microservicios</li>
+                        <li>DevOps: fusión de desarrollo y operaciones</li>
+                        <li>Monitoreo y registro (Observabilidad)</li>
+                        <li>Infraestructura como Código (IaC)</li>
+                        <li>Gestión de la configuración</li>
+                        <li>Computación en la nube (AWS, Azure, Google Cloud)</li>
+                        <li>DevSecOps: seguridad en el desarrollo</li>
+                        <li>Pruebas de penetración</li>
+                        <li>Contenedores y orquestación (Docker, Kubernetes)</li>
+                        <li>Arquitectura serverless (sin servidor)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- UX/UI -->
+            <div class="card">
+                <div class="card-header" style="background-color: var(--accent-color);">
+                    <span class="tag tag-ux">UX/UI</span> Prácticas de Interacción y Experiencia de Usuario
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Diseño centrado en el usuario</li>
+                        <li>Etapas del Design Thinking:
+                            <ul>
+                                <li>Empatizar</li>
+                                <li>Definir</li>
+                                <li>Idear</li>
+                                <li>Prototipar</li>
+                                <li>Testear</li>
+                            </ul>
+                        </li>
+                        <li>Anticipar necesidades del usuario</li>
+                        <li>Control del usuario y estado del sistema</li>
+                        <li>Diseño inclusivo</li>
+                        <li>Consistencia y expectativas</li>
+                        <li>Campos de texto inteligentes</li>
+                        <li>Evitar rutas únicas y permitir reversibilidad</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <section>
+            <h2>Principios SOLID</h2>
+            <div class="principle">
+                <h4>Single Responsibility Principle (SRP)</h4>
+                <p>Un objeto debe tener una única razón para cambiar.</p>
+            </div>
+            <div class="principle">
+                <h4>Open/Closed Principle (OCP)</h4>
+                <p>Las entidades de software deben estar abiertas para su extensión, pero cerradas para su modificación.</p>
+            </div>
+            <div class="principle">
+                <h4>Liskov Substitution Principle (LSP)</h4>
+                <p>Los objetos de un programa deben ser reemplazables por instancias de sus subtipos sin alterar el funcionamiento correcto.</p>
+            </div>
+            <div class="principle">
+                <h4>Interface Segregation Principle (ISP)</h4>
+                <p>Muchas interfaces cliente específicas son mejores que una de propósito general.</p>
+            </div>
+            <div class="principle">
+                <h4>Dependency Inversion Principle (DIP)</h4>
+                <p>Se debe depender de abstracciones, no de implementaciones.</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Consideraciones Adicionales</h2>
+            <div class="color-coded devops">
+                <h3>Integración de Tecnologías Emergentes</h3>
+                <p>Inteligencia Artificial, Machine Learning, Edge Computing y Ciberseguridad Integrada son tendencias importantes a considerar en el desarrollo moderno de software.</p>
+            </div>
+            <div class="color-coded ux">
+                <h3>Desarrollo Ético y Sostenible</h3>
+                <p>Priorizar la privacidad del usuario, la equidad, la responsabilidad y el impacto ambiental/social a largo plazo. Diseñar software para la eficiencia energética y con código mantenible.</p>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Infografía basada en el documento "El diseño de software es una etapa fundamental en el desarrollo de programas"</p>
+            <p>© 2023 - Resumen de mejores prácticas de desarrollo de software</p>
+        </footer>
+    </div>
+</body>
+</html>
